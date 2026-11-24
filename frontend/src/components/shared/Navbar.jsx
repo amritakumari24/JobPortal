@@ -1,4 +1,13 @@
+import { Popover } from "@base-ui/react";
 import React from "react";
+
+import {
+  Popover,
+  PopoverContent,
+ 
+  PopoverTrigger,
+} from "../ui/popover"
+
 
 const Navbar = () => {
   return (
@@ -21,7 +30,16 @@ const Navbar = () => {
      <li> <Link>Browse</Link></li> */}
             </ul>
 
+<Popover>
 
+  <PopoverTrigger render={<Button variant="outline" />}>
+    Open Popover
+  </PopoverTrigger>
+
+  <PopoverContent>
+<h1>hello</h1>
+  </PopoverContent>
+</Popover>
 
             
           </div>
