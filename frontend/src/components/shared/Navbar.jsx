@@ -1,13 +1,10 @@
-import { Popover } from "@base-ui/react";
-import React from "react";
-
 import {
   Popover,
   PopoverContent,
- 
   PopoverTrigger,
 } from "../ui/popover"
-
+import { Button } from "../ui/button"
+import { Avatar, AvatarImage } from "../ui/avatar"
 
 const Navbar = () => {
   return (
@@ -20,7 +17,7 @@ const Navbar = () => {
             </h1>
           </div>
 
-          <div>
+          <div className="flex items-center gap-12">
             <ul className="flex font-medium items-center gap-5">
               <li>Home</li>
               <li>Jobs</li>
@@ -31,13 +28,31 @@ const Navbar = () => {
             </ul>
 
 <Popover>
-
-  <PopoverTrigger render={<Button variant="outline" />}>
-    Open Popover
+  <PopoverTrigger render={<Button  aria-label="Open profile menu" />}>
+    <Avatar className="cursor-pointer">
+      <AvatarImage
+        src="https://github.com/shadcn.png"
+        alt="@shadcn"
+  
+      />
+    </Avatar>
   </PopoverTrigger>
 
-  <PopoverContent>
-<h1>hello</h1>
+  <PopoverContent className="w-80">
+    <div className="flex gap-4 space-y-2">
+ <Avatar className="cursor-pointer">
+      <AvatarImage
+        src="https://github.com/shadcn.png"
+        alt="@shadcn"/>
+    </Avatar>
+    <div>
+       <h4 className="font-medium">Amrita kumari  </h4>
+       <p className="text-sm text-muted-foreground">I'm future developer </p>
+    </div>
+   
+    </div>
+    
+    
   </PopoverContent>
 </Popover>
 
