@@ -39,7 +39,8 @@ const Navbar = () => {
   </PopoverTrigger>
 
   <PopoverContent className="w-80">
-    <div className="flex gap-4 space-y-2">
+   
+    <div className="flex gap-2 space-y-2">
  <Avatar className="cursor-pointer">
       <AvatarImage
         src="https://github.com/shadcn.png"
@@ -47,12 +48,17 @@ const Navbar = () => {
     </Avatar>
     <div>
        <h4 className="font-medium">Amrita kumari  </h4>
-       <p className="text-sm text-muted-foreground">I'm future developer </p>
+      <p className="text-sm text-muted-foreground">
+  I'm future developer
+</p>
     </div>
    
     </div>
     
-    
+     <div className="flex flex-col gap-3 text-gray-600">
+      <Button variant="link">View profile</Button>
+       <Button variant="link">Logout</Button>
+    </div>
   </PopoverContent>
 </Popover>
 
