@@ -2,6 +2,7 @@ import Navbar from "../shared/Navbar"
 
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
+import {RadioGroup,RadioGroupItem } from "../ui/radio-group"
 function Signup(){
     return(
         <>
@@ -38,6 +39,16 @@ function Signup(){
     />
 </div>
 <div className="flex  items-center justify-between">
+    <RadioGroup defaultValue="option-one">
+  <div className="flex items-center gap-3 ">
+    <RadioGroupItem value="option-one" id="option-one" />
+    <Label htmlFor="option-one">Recuiter</Label>
+  </div>
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="option-two" id="option-two" />
+    <Label htmlFor="option-two">Student</Label>
+  </div>
+</RadioGroup>
 
 </div>
 
