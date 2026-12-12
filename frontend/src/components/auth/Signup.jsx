@@ -39,14 +39,25 @@ function Signup(){
     />
 </div>
 <div className="flex  items-center justify-between">
-    <RadioGroup defaultValue="option-one">
+    <RadioGroup className="flex items-center gap-4 my-5">
   <div className="flex items-center gap-3 ">
-    <RadioGroupItem value="option-one" id="option-one" />
-    <Label htmlFor="option-one">Recuiter</Label>
+    <Input
+    type="radio"
+    name="role"
+    value="student"
+    className="cursor-pointer"
+    />
+
+    <Label htmlFor="r1">Student</Label>
   </div>
   <div className="flex items-center gap-3">
-    <RadioGroupItem value="option-two" id="option-two" />
-    <Label htmlFor="option-two">Student</Label>
+ <Input
+    type="radio"
+    name="role"
+    value="recuiter"
+    className="cursor-pointer"
+    />
+    <Label htmlFor="r2">Recuiter</Label>
   </div>
 </RadioGroup>
 
