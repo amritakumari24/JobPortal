@@ -2,7 +2,7 @@ import Navbar from "../shared/Navbar"
 import { Link } from "react-router-dom";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-import {RadioGroup,RadioGroupItem } from "../ui/radio-group"
+import {RadioGroup } from "../ui/radio-group"
 import { Button } from "@base-ui/react";
 function Signup(){
     return(
