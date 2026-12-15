@@ -4,18 +4,62 @@ import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import {RadioGroup } from "../ui/radio-group"
 import { Button } from "@base-ui/react";
+import { useState } from "react";
+import { USER_API_END_POINT } from "../../utils/constant";
 function Signup(){
+
+const [input, setInput] = useState({
+    fullname: "",
+    email: "",
+    phoneNumber: "",
+    password: "",
+    role: "",
+    file: ""
+});
+
+const changeEventHandler = (e)=>{
+    setInput({...input, [e.target.name]: e.target.value});
+};
+
+
+const changeFileHandler = (e)=>{
+setInput({...input, file:e.target.files[0]})
+}
+
+const submitHandler = async(e)=>{
+e.preventDefault();
+const formData = new FormData();
+formData.append("fullname", input.fullname)
+formData.append("password", input.password)
+formData.append("email", input.email)
+formData.append("phoneNumber", input.phoneNumber)
+formData.append("role", input.role)
+if(input.file){
+    formData.append("file", input.file)
+}
+try{
+const res = await axios.post(`${USER_API_END_POINT}/register`, formData.  )
+}catch(error){
+
+}
+
+
+}
+
     return(
         <>
         <Navbar/>
 <div className="flex items-center max-w-7xl mx-auto justify-center"> 
-<form action="" className="w-1/2 border border-gray-200 rouded-md p-4 my-`10">
+<form onSubmit={submitHandler} className="w-1/2 border border-gray-200 rouded-md p-4 my-`10">
 <h1 className="font-bold text-xl mb-5">Sign Up </h1>
 <div className="my-2">
     <Label>Full Name:</Label>
     <Input
     type="text"
     placeholder="Amrita kumari"
+    value={input.fullname}
+    name="fullname"
+    onChange={changeEventHandler}
     />
 </div>
 <div className="my-2">
@@ -23,6 +67,9 @@ function Signup(){
     <Input
     type="email"
     placeholder="amrita@gmail.com"
+    value={input.email}
+    name="email"
+    onChange={changeEventHandler}
     />
 </div>
 <div className="my-2">
@@ -30,6 +77,9 @@ function Signup(){
     <Input
     type="password"
     placeholder="enter password"
+    value={input.password}
+    name="password"
+    onChange={changeEventHandler}
     />
 </div>
 <div className="my-2">
@@ -37,6 +87,9 @@ function Signup(){
     <Input
     type="tel"
     placeholder="91+ 1234567890"
+      value={input.phoneNumber}
+    name="phoneNumber"
+    onChange={changeEventHandler}
     />
 </div>
 <div className="flex  items-center justify-between">
@@ -47,6 +100,9 @@ function Signup(){
     name="role"
     value="student"
     className="cursor-pointer"
+    checked={input.role === "student"}
+    onChange={changeEventHandler}
+
     />
 
     <Label htmlFor="r1">Student</Label>
@@ -57,6 +113,8 @@ function Signup(){
     name="role"
     value="recuiter"
     className="cursor-pointer"
+      checked={input.role === "recuiter"}
+    onChange={changeEventHandler}
     />
     <Label htmlFor="r2">Recuiter</Label>
   </div>
@@ -68,6 +126,7 @@ function Signup(){
 accept="image/*"
 type="file"
 className="cursor-pointer"
+onChange={changeFileHandler}
 />
 
 </div>
